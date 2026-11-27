@@ -1,0 +1,6 @@
+.dart_tool/
+build/
+*.sqlite*
+__pycache__/
+evidence/rerun/
+.flutter-plugins*
