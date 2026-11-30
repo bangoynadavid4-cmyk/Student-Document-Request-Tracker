@@ -1,0 +1,15 @@
+.dart_tool/
+build/
+*.sqlite*
+__pycache__/
+evidence/rerun/
+.flutter-plugins*
+
+# Module 14
+.env
+*.key
+*.pem
+*.pfx
+receiver-audit*.jsonl
+archive.sqlite*
+!evidence/module14/**/receiver-audit-main.jsonl
