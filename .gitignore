@@ -1,0 +1,14 @@
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.env
+.env.*
+!.env.example
+*.pyc
+__pycache__/
+
+*.sqlite
+*.db
