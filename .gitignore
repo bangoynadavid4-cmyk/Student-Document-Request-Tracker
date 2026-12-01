@@ -7,8 +7,7 @@ build/
 .env
 .env.*
 !.env.example
-*.pyc
-__pycache__/
-
 *.sqlite
 *.db
+*.pyc
+__pycache__/
