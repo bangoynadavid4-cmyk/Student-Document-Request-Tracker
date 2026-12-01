@@ -1,0 +1,402 @@
+{
+  "build": "P2-SA7-v2",
+  "run_utc": "2026-12-01T13:53:11.595858+00:00",
+  "environment": "Windows-11-10.0.26100-SP0",
+  "python": "3.14.10",
+  "server_sha256": "7adfd73f7dc92493f7291b03af6047b1d677726afefd845373fb588043a5b6ad",
+  "conditions": "Loopback HTTP; temporary SQLite; controlled profiles; worker clock advanced intentionally for deterministic retry/aging tests.",
+  "tests": [
+    {
+      "case": "Server derives role for student",
+      "expected": "student",
+      "actual": "student",
+      "passed": true
+    },
+    {
+      "case": "Server derives role for student_b",
+      "expected": "student",
+      "actual": "student",
+      "passed": true
+    },
+    {
+      "case": "Server derives role for staff",
+      "expected": "staff",
+      "actual": "staff",
+      "passed": true
+    },
+    {
+      "case": "Invalid password",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "Legacy profile selection blocked",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "Staff cannot submit",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "Anonymous blocked",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    {
+      "case": "Empty owner queue",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "case": "Invalid document",
+      "expected": 400,
+      "actual": 400,
+      "passed": true
+    },
+    {
+      "case": "Missing description",
+      "expected": 400,
+      "actual": 400,
+      "passed": true
+    },
+    {
+      "case": "Payment reference validation",
+      "expected": 400,
+      "actual": 400,
+      "passed": true
+    },
+    {
+      "case": "Submit Certificate of Enrollment",
+      "expected": {
+        "id": 1,
+        "status": "Submitted"
+      },
+      "actual": {
+        "id": 1,
+        "status": "Submitted"
+      },
+      "passed": true
+    },
+    {
+      "case": "Wrong decision maker",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "Another student cannot advance",
+      "expected": 404,
+      "actual": 404,
+      "passed": true
+    },
+    {
+      "case": "Certificate of Enrollment \u2022 Staff advances Submitted",
+      "expected": "Validated",
+      "actual": "Validated",
+      "passed": true
+    },
+    {
+      "case": "Certificate of Enrollment \u2022 Staff advances Validated",
+      "expected": "Processing",
+      "actual": "Processing",
+      "passed": true
+    },
+    {
+      "case": "Certificate of Enrollment \u2022 Staff advances Processing",
+      "expected": "Released",
+      "actual": "Released",
+      "passed": true
+    },
+    {
+      "case": "Certificate of Enrollment \u2022 Student A advances Released",
+      "expected": "Acknowledged",
+      "actual": "Acknowledged",
+      "passed": true
+    },
+    {
+      "case": "Stale write blocked",
+      "expected": 409,
+      "actual": 409,
+      "passed": true
+    },
+    {
+      "case": "Submit Certified Copy",
+      "expected": {
+        "id": 2,
+        "status": "Submitted"
+      },
+      "actual": {
+        "id": 2,
+        "status": "Submitted"
+      },
+      "passed": true
+    },
+    {
+      "case": "Wrong decision maker",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "Another student cannot advance",
+      "expected": 404,
+      "actual": 404,
+      "passed": true
+    },
+    {
+      "case": "Certified Copy \u2022 Staff advances Submitted",
+      "expected": "Payment review",
+      "actual": "Payment review",
+      "passed": true
+    },
+    {
+      "case": "Certified Copy \u2022 Staff advances Payment review",
+      "expected": "Validated",
+      "actual": "Validated",
+      "passed": true
+    },
+    {
+      "case": "Certified Copy \u2022 Staff advances Validated",
+      "expected": "Processing",
+      "actual": "Processing",
+      "passed": true
+    },
+    {
+      "case": "Certified Copy \u2022 Staff advances Processing",
+      "expected": "Released",
+      "actual": "Released",
+      "passed": true
+    },
+    {
+      "case": "Certified Copy \u2022 Student A advances Released",
+      "expected": "Acknowledged",
+      "actual": "Acknowledged",
+      "passed": true
+    },
+    {
+      "case": "Stale write blocked",
+      "expected": 409,
+      "actual": 409,
+      "passed": true
+    },
+    {
+      "case": "Certified copy action history",
+      "expected": [
+        "Student A",
+        "Staff",
+        "Staff",
+        "Staff",
+        "Staff",
+        "Student A"
+      ],
+      "actual": [
+        "Student A",
+        "Staff",
+        "Staff",
+        "Staff",
+        "Staff",
+        "Student A"
+      ],
+      "passed": true
+    },
+    {
+      "case": "Owner isolation",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "case": "Early retry suppressed",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "case": "status:1:Submitted",
+      "expected": [
+        2,
+        "delivered"
+      ],
+      "actual": [
+        2,
+        "delivered"
+      ],
+      "passed": true
+    },
+    {
+      "case": "status:2:Submitted",
+      "expected": [
+        3,
+        "manual_review"
+      ],
+      "actual": [
+        3,
+        "manual_review"
+      ],
+      "passed": true
+    },
+    {
+      "case": "status:3:Submitted",
+      "expected": [
+        1,
+        "delivered"
+      ],
+      "actual": [
+        1,
+        "delivered"
+      ],
+      "passed": true
+    },
+    {
+      "case": "aging once for stalled request",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "case": "escalation once for stalled request",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "case": "Daily summaries on two scanned dates",
+      "expected": 2,
+      "actual": 2,
+      "passed": true
+    },
+    {
+      "case": "Summary counts active requests",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "case": "Failed delivery excluded from inbox",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "case": "Routed to staff queue",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "case": "Student cannot resolve",
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    {
+      "case": "Staff completes offline follow-up",
+      "expected": "resolved",
+      "actual": "resolved",
+      "passed": true
+    },
+    {
+      "case": "Staff must explain return",
+      "expected": 400,
+      "actual": 400,
+      "passed": true
+    },
+    {
+      "case": "Staff returns request",
+      "expected": "Returned",
+      "actual": "Returned",
+      "passed": true
+    },
+    {
+      "case": "Ownership enforced on correction",
+      "expected": 404,
+      "actual": 404,
+      "passed": true
+    },
+    {
+      "case": "Corrected reference validated",
+      "expected": 400,
+      "actual": 400,
+      "passed": true
+    },
+    {
+      "case": "Same ID after correction",
+      "expected": {
+        "id": 3,
+        "status": "Submitted"
+      },
+      "actual": {
+        "id": 3,
+        "status": "Submitted"
+      },
+      "passed": true
+    },
+    {
+      "case": "Corrected reference visible to staff",
+      "expected": "DEMO-1212",
+      "actual": "DEMO-1212",
+      "passed": true
+    },
+    {
+      "case": "Corrected details visible to staff",
+      "expected": "Corrected request details",
+      "actual": "Corrected request details",
+      "passed": true
+    },
+    {
+      "case": "COG submitted",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "COG visible to staff",
+      "expected": "Grades for scholarship",
+      "actual": "Grades for scholarship",
+      "passed": true
+    },
+    {
+      "case": "COG visible in student tracker",
+      "expected": "Certificate of Grades (COG)",
+      "actual": "Certificate of Grades (COG)",
+      "passed": true
+    },
+    {
+      "case": "Custom request accepted",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "New request notification reaches staff",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "case": "Escalations reach combined staff inbox",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "case": "Logout revokes token",
+      "expected": 200,
+      "actual": 200,
+      "passed": true
+    },
+    {
+      "case": "Old token denied",
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    }
+  ]
+}
