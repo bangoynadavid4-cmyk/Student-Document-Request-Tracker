@@ -1,8 +1,17 @@
-Module 14 - Secure Data Exchange and Encryption (Bangoyna, Alejandro David)
+MODULE 18 EVIDENCE PACKAGE
+Project: Student Document Request Tracker
+Generated: 05 December 2026
 
-1_System_Files/   Runnable system: Week 13 tracker (backend, Flutter source, launcher) plus the Module 14
-                  secure exchange in module14/ (code, .env.example, verify and scan scripts). No evidence outputs.
-2_Evidence_Files/ Report (.docx), data-flow diagram, test runs (run1, rerun), TLS evidence, audit log,
-                  secret scans, source review, evidence index with SHA-256, Week 13 evidence and docs.
+Contents:
+- Module18_Final_Integration_Review_and_Technical_Defense.docx
+- verification/http-results.json: fresh backend integration run, 57 checks
+- verification/automation.jsonl: worker audit records from the isolated run
+- archived-browser-evidence/: screenshots already present in the supplied project archive
 
-Rerun: cd 1_System_Files ; python3 module14/verify_m14.py ../2_Evidence_Files/run1   (needs: pip install cryptography)
+Important:
+The backend verification was freshly rerun in an isolated temporary SQLite database.
+The screenshots are archived evidence from the supplied project, not newly captured
+during the 05 December 2026 verification run. Re-capture browser evidence locally.
+Flutter/Dart CLI was not installed in the preparation environment; run flutter pub get,
+flutter analyze, and flutter build web on the student's Windows development computer.
+The prototype binds to loopback HTTP and is not production-ready.
